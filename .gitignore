@@ -1,0 +1,11 @@
+# Video and sound media (exceeds Vercel and GitHub limits)
+*.mp4
+*.wav
+sound_effects_pack.zip
+
+# Local SQLite databases & temporary data
+/data/*.sqlite
+
+# Uploads directory contents (preserve folder)
+/uploads/*
+!/uploads/.gitkeep
