@@ -49,7 +49,9 @@ try {
     }
 } catch (Exception $e) {
     // 2. Fallback to SQLite (zero-config, works instantly without MySQL daemon)
-    $dbDir = __DIR__ . '/../data';
+    // On Vercel / Serverless, deployment root is read-only, so use system temp directory (/tmp)
+    $isServerless = getenv('VERCEL') !== false || !@is_writable(__DIR__ . '/..');
+    $dbDir = $isServerless ? sys_get_temp_dir() : (__DIR__ . '/../data');
     if (!is_dir($dbDir)) {
         @mkdir($dbDir, 0777, true);
     }
